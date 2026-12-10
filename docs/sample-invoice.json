@@ -1,0 +1,62 @@
+{
+  "_mock": "MOCK • Hackathon stand-in for NRS MBS",
+  "business_id": "b1090000-6f05-411e-9000-000000000001",
+  "irn": "BIRN0001-PBIRN001-20261210",
+  "issue_date": "2026-12-10",
+  "due_date": "2026-12-17",
+  "invoice_type_code": "381",
+  "invoice_kind": "B2B",
+  "document_currency_code": "NGN",
+  "tax_currency_code": "NGN",
+  "payment_terms_note": "MOCK FX 1 tUSD8 = ₦1,500 · testnet quote 0.430000 tUSD8.",
+  "accounting_supplier_party": {
+    "party_name": "Bisi Print & Pack Ltd (fictional)",
+    "tin": "TIN-0099990001",
+    "postal_address": {
+      "city_name": "Ikeja",
+      "country": "NG"
+    }
+  },
+  "accounting_customer_party": {
+    "party_name": "Lekki Fresh Juice Co. (fictional)",
+    "tin": "TIN-0099990002",
+    "postal_address": {
+      "city_name": "Lekki",
+      "country": "NG"
+    }
+  },
+  "tax_total": [
+    {
+      "tax_amount": 45,
+      "tax_subtotal": [
+        {
+          "taxable_amount": 600,
+          "tax_amount": 45,
+          "tax_category": {
+            "id": "STANDARD_VAT",
+            "percent": 7.5
+          }
+        }
+      ]
+    }
+  ],
+  "legal_monetary_total": {
+    "line_extension_amount": 600,
+    "tax_exclusive_amount": 600,
+    "tax_inclusive_amount": 645,
+    "payable_amount": 645
+  },
+  "invoice_line": [
+    {
+      "invoiced_quantity": 1,
+      "line_extension_amount": 600,
+      "item": {
+        "name": "Branded printed juice pouches"
+      },
+      "price": {
+        "price_amount": 600,
+        "base_quantity": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "paybyirn",
+  "version": "0.1.0",
+  "private": true,
+  "description": "IRN-bound invoice settlement on Aevum testnet.",
+  "license": "MIT",
+  "packageManager": "pnpm@10.8.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter web build",
+    "typecheck": "pnpm -r typecheck",
+    "check:shanghai": "node tools/check-shanghai.mjs contracts/out",
+    "test": "vitest run",
+    "e2e": "node --experimental-strip-types scripts/e2e.ts",
+    "abi": "node scripts/abi.mjs"
+  },
+  "devDependencies": {
+    "vitest": "4.1.0",
+    "viem": "2.57.12"
+  },
+  "type": "module"
+}
