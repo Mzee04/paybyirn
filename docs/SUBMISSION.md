@@ -10,22 +10,24 @@ The demo walks through clearance, tUSD8 settlement, the VAT ledger, and five con
 
 | Field | Value |
 |---|---|
-| Public MIT repository | [Mzee04/PayByIRN](https://github.com/Mzee04/PayByIRN) |
+| Public MIT repository | [Mzee04/paybyirn](https://github.com/Mzee04/paybyirn) |
 | Aevum contract and confirmed deployment receipts | [Chain 44005 proof](PROOF.md) |
-| Live URL | Pending publication authorization. |
-| Demo recording | Pending a live Aevum capture. [Video script](DEMO.md) |
+| Live URL | [PayByIRN production demo](https://paybyirn.vercel.app/demo) |
+| Hosted payment | [Confirmed Aevum receipt](https://explorer-test.qday.info/tx/0xd777275abdb9714612d59ff56da08d62116ce115a86becbfe8c5cf08a5c5fdfd) |
+| Demo recording | Recording pending. [90-second demo script](DEMO.md#90-second-demo-script) |
 | Architecture and scope | [README](../README.md) · [Architecture](ARCHITECTURE.md) |
 | BUIDL submission | [DoraHacks Aevum Builder Challenge](https://dorahacks.io/hackathon/qday/detail) |
 
 ## Preflight
 
-- [ ] The hosted deployment reports chain 44005, settlement code and funded gas/token wallets at `/api/health`.
-- [ ] The full flow passes on the hosted URL in a wallet-free browser and on a phone using mobile data.
+- [x] The hosted health check reported chain 44005 and the deployed settlement code.
+- [x] The public app loaded without authentication and the hosted API issued and settled one 0.430000 tUSD8 invoice.
+- [ ] Verify the hosted walkthrough on a phone using mobile data.
 - [x] Twelve Aevum demonstration receipts are recorded, plus the independently verified setup and standard relayer receipts. Registration and settlement gas are copied from receipts.
 - [x] The deployed contract address, exact source commit, explorer receipts and runtime bytecode hash are recorded in the proof.
-- [ ] Publish a source link for the recorded commit or complete explorer source verification.
-- [ ] The repository is public and MIT licensed. The source tree and history contain no private keys. Runtime keys are testnet-only and Sensitive.
-- [x] The Aevum demo wallets were reset, the AP key is active and the treasury holds 5.000000 tUSD8.
+- [x] The [public production source snapshot](https://github.com/Mzee04/paybyirn/tree/659a99a20d85fda4c5628a657a14e6c6df9414e3) reproduces the settlement Solidity source and pins. Explorer source verification is pending.
+- [x] The GitHub repo is public and MIT licensed. The published history passed the secret scan. Vercel stores the testnet runtime credentials as Sensitive production variables.
+- [x] The Aevum demo wallets were funded and the AP key authorized the hosted payment.
 - [ ] The unlisted video is under three minutes and uses the measured Aevum results.
 - [ ] The participant submits their BUIDL entry. The supplied deadline is Friday 11 December, 9:00 AM WAT. Target 8:00 AM WAT for submission.
 

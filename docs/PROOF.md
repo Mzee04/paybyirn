@@ -5,9 +5,18 @@
 Chain **44005**. Shanghai Solidity 0.8.24 deployed and verified by matching the compiled runtime with its immutable slots masked. This bytecode check was performed against the public RPC. Explorer source verification is pending.
 
 - Settlement contract [`0x54600fEa35ED66F2AdD360eCECd4eB65FffeB676`](https://explorer-test.qday.info/address/0x54600fEa35ED66F2AdD360eCECd4eB65FffeB676), deployment block **5,362,730**.
-- Source at contract deployment `2ed356bdde35a3e0dd5019d382a3592a91c8b300`.
+- The [public production source snapshot](https://github.com/Mzee04/paybyirn/tree/659a99a20d85fda4c5628a657a14e6c6df9414e3) has the same Solidity source, compiler settings and dependency pins as the contract deployment. The original local commit was `2ed356bdde35a3e0dd5019d382a3592a91c8b300`.
 - Runtime bytecode keccak256 `0x1724465a0bfbfd0794d1675c5bf4d4a6a9676a6d736ce4f6e7f1a54a61382dd0`.
-- Hosting and public repository publication are pending. All NRS clearance, status and collection in PayByIRN are MOCK.
+- Vercel production is public, and Vercel Authentication is disabled. All NRS clearance, status and collection in PayByIRN are MOCK. [Live demo](https://paybyirn.vercel.app/demo) · [Vercel deployment](https://vercel.com/allahumuhyy767-3163s-projects/paybyirn/G4oRRfaMbctjPRF5CWWUXRGSSokm)
+
+### Public Vercel payment on 11 December 2026
+
+The public production API registered and settled `BIRN0D36EC445302AFFF-PBIRN001-20261211` without authentication. The mined tUSD8 transfer logs show **0.430000 tUSD8** debited from the buyer and **0.400000 tUSD8** transferred to the supplier. The `InvoicePaid` event records the remaining **0.030000 tUSD8** as VAT. MOCK NRS returned `PAID` with the same settlement hash. [Invoice proof](https://paybyirn.vercel.app/invoice/BIRN0D36EC445302AFFF-PBIRN001-20261211)
+
+| Operation | Block | Gas used | Hosted API round trip | Explorer |
+|---|---:|---:|---:|---|
+| Registration | 5381768 | 157,299 | 6.025 s | [Receipt](https://explorer-test.qday.info/tx/0xb953d73a2faf20092c0e955517301cde0bf754e6e36d84dbc0cb462edce47fc0) |
+| Payment | 5381774 | 250,157 | 13.472 s | [Receipt](https://explorer-test.qday.info/tx/0xd777275abdb9714612d59ff56da08d62116ce115a86becbfe8c5cf08a5c5fdfd) |
 
 ### Deployment and seeding receipts
 
@@ -54,7 +63,7 @@ The production Next.js build running on localhost subsequently issued and paid a
 
 The admin recycle route remitted the latest **0.030000 tUSD8** reserve and recovered **0.860000 tUSD8** from the two demo payments. The production health endpoint then reported chain 44005, ready, and a treasury balance of **5.000000 tUSD8**. [Additional MOCK remittance](https://explorer-test.qday.info/tx/0xa5a701cd7099e518f03201f87dc3924f440224c3514e2385cc8ffada4c01756e) · [Supplier sweep](https://explorer-test.qday.info/tx/0x733bf72affbc9475ee83301ac328ec06e10c7626792d305e9572a4efa46c28d9) · [MOCK collection sweep](https://explorer-test.qday.info/tx/0xbf7da7c4596a3dfae87168c7acfdb9ab3d5fb534bb59c4f768f65949a9948056)
 
-Earlier relayer calls timed out during periods of public RPC instability. The browser and MOCK confirmation checks used a locally served production build connected to the public testnet. A public hosted URL and mobile-data check require the Vercel deployment.
+Earlier relayer calls timed out during periods of public RPC instability. The browser and MOCK confirmation checks used a locally served production build connected to the public testnet. The hosted API later passed the distinct run documented above. A phone check over mobile data is still pending.
 
 ## Test results
 
